@@ -15,15 +15,15 @@ export const DEFAULT_SETTINGS: Settings = { googleMaxWaypoints: 9, startFromCurr
 
 export const DEFAULT_PROFILE: TruckProfile = {
   id: "default",
-  name: "Tractor + semi-trailer",
-  vehicleType: "Tractor + semi-trailer",
+  name: "Cap tractor + semiremorcă",
+  vehicleType: "Cap tractor + semiremorcă",
   lengthM: 16.5,
   heightM: 4.0,
   widthM: 2.55,
   weightT: 40,
   axles: 5,
-  trailer: "Semi-trailer",
-  adr: "No",
+  trailer: "Semiremorcă",
+  adr: "Nu",
   euroClass: "Euro 6",
 };
 
@@ -88,7 +88,7 @@ export function useProfiles() {
     setActive: (id: string) => setActiveId(id),
     save: (p: TruckProfile) => setProfiles(list.some((x) => x.id === p.id) ? list.map((x) => (x.id === p.id ? p : x)) : [...list, p]),
     remove: (id: string) => setProfiles(list.filter((x) => x.id !== id)),
-    create: (): TruckProfile => ({ ...DEFAULT_PROFILE, id: uid(), name: "New truck" }),
+    create: (): TruckProfile => ({ ...DEFAULT_PROFILE, id: uid(), name: "Camion nou" }),
   };
 }
 
@@ -109,7 +109,7 @@ export function useRoutes() {
       const r = routes.find((x) => x.id === id);
       if (!r) return;
       const now = new Date().toISOString();
-      setRoutes([{ ...structuredClone(r), id: uid(), title: `${r.title} (copy)`, createdAt: now, updatedAt: now }, ...routes]);
+      setRoutes([{ ...structuredClone(r), id: uid(), title: `${r.title} (copie)`, createdAt: now, updatedAt: now }, ...routes]);
     },
   };
 }

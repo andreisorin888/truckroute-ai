@@ -24,7 +24,7 @@ export async function locateStop(s: Stop, prev?: { lat: number; lng: number }): 
     const res = s.address
       ? { chosen: candidates[0], ambiguous: false, alternatives: candidates.slice(0, 5) }
       : pickCandidate(s, candidates, prev);
-    if (!res.chosen) return { ...s, geoStatus: "missing", geoLabel: "Not found. Enter the place or coordinates.", candidates: [] };
+    if (!res.chosen) return { ...s, geoStatus: "missing", geoLabel: "Negăsit. Introdu locul sau coordonatele.", candidates: [] };
     const c = res.chosen;
     const nameMatches = c.name && norm(c.name) === norm(s.raw);
     return {
@@ -53,7 +53,7 @@ export async function locateAll(stops: Stop[], onProgress: (stops: Stop[]) => vo
 }
 
 export async function computeRoute(stops: Stop[]): Promise<RouteSummary> {
-  if (stops.some((s) => !s.coords)) throw new Error("Some stops are not located yet.");
+  if (stops.some((s) => !s.coords)) throw new Error("Unele opriri nu sunt găsite încă pe hartă.");
   return post<RouteSummary>("/api/route", {
     points: stops.map((s) => s.coords),
     roadsPerLeg: stops.slice(1).map((s) => s.roads),

@@ -11,7 +11,7 @@ export interface RoutingProvider {
 }
 
 const osrm: RoutingProvider = {
-  name: "OSRM (OpenStreetMap, car profile)",
+  name: "OSRM (OpenStreetMap, profil mașină)",
   truck: false,
   async route(points, roadsPerLeg) {
     const coords = points.map((p) => `${p.lng.toFixed(6)},${p.lat.toFixed(6)}`).join(";");
@@ -48,7 +48,7 @@ const osrm: RoutingProvider = {
       legs,
       roadChecks: checkRoads(legs, roadsPerLeg),
       warnings: [
-        "Distance and time come from a CAR routing profile. Truck restrictions (height, weight, ADR, bans) are NOT checked yet.",
+        "Distanța și timpul vin dintr-un profil de rutare pentru MAȘINI. Restricțiile pentru camioane (înălțime, greutate, ADR, interdicții) NU sunt încă verificate.",
       ],
     };
   },

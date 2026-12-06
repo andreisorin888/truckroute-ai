@@ -3,10 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const ITEMS = [
-  { href: "/", label: "Create Route", icon: "M12 4v16m8-8H4" },
-  { href: "/routes", label: "Saved Routes", icon: "M5 5h14M5 12h14M5 19h14" },
-  { href: "/truck", label: "Truck Profile", icon: "M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z" },
-  { href: "/settings", label: "Settings", icon: "M12 15a3 3 0 100-6 3 3 0 000 6zM4 12h2m12 0h2M12 4v2m0 12v2" },
+  { href: "/", label: "Rută nouă", icon: "M12 4v16m8-8H4" },
+  { href: "/routes", label: "Rute salvate", icon: "M5 5h14M5 12h14M5 19h14" },
+  { href: "/truck", label: "Camion", icon: "M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z" },
+  { href: "/settings", label: "Setări", icon: "M12 15a3 3 0 100-6 3 3 0 000 6zM4 12h2m12 0h2M12 4v2m0 12v2" },
 ];
 
 export function Nav() {

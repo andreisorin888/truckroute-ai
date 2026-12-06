@@ -75,7 +75,7 @@ export async function aiParse(message: string): Promise<ParsedMessage | null> {
   for (const s of out.stops) {
     const label = s.company || s.place_as_written;
     if (!appearsIn(message, s.place_as_written) && !(s.company && appearsIn(message, s.company))) {
-      warnings.push(`AI suggested "${label}", which is not in the message. Ignored.`);
+      warnings.push(`AI a propus „${label}”, care nu apare în mesaj. Ignorat.`);
       continue;
     }
     const stop: Stop = {
@@ -93,8 +93,8 @@ export async function aiParse(message: string): Promise<ParsedMessage | null> {
       if (real) {
         stop.coords = { lat: real.lat, lng: real.lng };
         stop.geoStatus = "given";
-        stop.geoLabel = `Coordinates from message (${real.text.trim()})`;
-      } else warnings.push(`AI gave coordinates for "${label}" that are not in the message. Ignored.`);
+        stop.geoLabel = `Coordonate din mesaj (${real.text.trim()})`;
+      } else warnings.push(`AI a dat coordonate pentru „${label}” care nu apar în mesaj. Ignorate.`);
     }
     stops.push(stop);
   }

@@ -74,7 +74,7 @@ export default function RouteMap({
         iconAnchor: [size / 2, size / 2],
       });
       const mk = L.marker([s.coords!.lat, s.coords!.lng], { icon }).addTo(g);
-      const roads = s.roads.length ? `<br/>via ${s.roads.join(", ")}` : "";
+      const roads = s.roads.length ? `<br/>prin ${s.roads.join(", ")}` : "";
       mk.bindPopup(`<b>${i}. ${escapeHtml(s.name)}</b>${roads}<br/><small>${s.coords!.lat.toFixed(6)}, ${s.coords!.lng.toFixed(6)}</small>`);
       mk.on("click", () => onSelect?.(i));
       bounds.push([s.coords!.lat, s.coords!.lng]);

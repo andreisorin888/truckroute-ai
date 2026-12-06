@@ -78,13 +78,13 @@ export function Planner() {
         save({ ...r, summary: undefined });
         return;
       }
-      setBusy("Calculating route on real roads…");
+      setBusy("Calculez ruta pe drumuri reale…");
       try {
         const summary = await computeRoute(r.edited);
         if (seq === routeSeq.current) save({ ...r, summary });
       } catch (e) {
         if (seq === routeSeq.current) {
-          setError(`Could not calculate the road route: ${(e as Error).message}. Navigation links still work.`);
+          setError(`Nu am putut calcula ruta pe drum: ${(e as Error).message}. Linkurile de navigație funcționează în continuare.`);
           save({ ...r, summary: undefined });
         }
       } finally {
@@ -98,7 +98,7 @@ export function Planner() {
     setError(null);
     setSelected(null);
     if (!message.trim()) return;
-    setBusy("Reading the coordinator message…");
+    setBusy("Citesc mesajul coordonatorului…");
     try {
       const res = await fetch("/api/parse", {
         method: "POST",
@@ -111,7 +111,7 @@ export function Planner() {
       const dest = parsed.stops[parsed.stops.length - 1];
       let r: SavedRoute = {
         id: uid(),
-        title: parsed.stops.length ? `${parsed.stops[0].name} → ${dest.company || dest.name}` : "Untitled route",
+        title: parsed.stops.length ? `${parsed.stops[0].name} → ${dest.company || dest.name}` : "Rută fără nume",
         createdAt: now,
         updatedAt: now,
         message,
@@ -126,12 +126,12 @@ export function Planner() {
       };
       r = save(r);
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
-      setBusy(`Locating ${parsed.stops.length} places…`);
+      setBusy(`Caut ${parsed.stops.length} locuri pe hartă…`);
       const located = await locateAll(parsed.stops, (stops) => setRoute((cur) => (cur ? { ...cur, edited: stops } : cur)));
       r = save({ ...r, original: located, edited: located });
       await recalc(r);
     } catch (e) {
-      setError((e as Error).message || "Something went wrong");
+      setError((e as Error).message || "Ceva nu a mers");
     } finally {
       setBusy(null);
     }
@@ -142,7 +142,7 @@ export function Planner() {
       if (!route) return;
       let next = stops;
       if (relocateIndex != null) {
-        setBusy("Locating place…");
+        setBusy("Caut locul…");
         const prev = next.slice(0, relocateIndex).reverse().find((x) => x.coords)?.coords;
         next = [...next];
         next[relocateIndex] = await locateStop(next[relocateIndex], prev);
@@ -169,23 +169,23 @@ export function Planner() {
     <div className="space-y-5">
       <section className="panel space-y-3">
         <div className="flex items-center justify-between">
-          <h1 className="text-lg font-bold tracking-wide">PASTE COORDINATOR MESSAGE</h1>
+          <h1 className="text-lg font-bold tracking-wide">LIPEȘTE MESAJUL COORDONATORULUI</h1>
           <button className="text-sm text-accent underline-offset-2 hover:underline" onClick={() => setMessage(EXAMPLE)}>
-            Load example
+            Încarcă exemplul
           </button>
         </div>
         <textarea
           className="input min-h-48 font-mono text-sm leading-relaxed"
-          placeholder="Paste coordinator instructions here…"
+          placeholder="Lipește aici instrucțiunile coordonatorului…"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
         <div className="flex flex-wrap items-center gap-3">
           <button className="btn btn-primary w-full text-lg md:w-auto md:px-10" disabled={!!busy || !message.trim()} onClick={generate}>
-            {busy ? "Working…" : "GENERATE ROUTE"}
+            {busy ? "Se lucrează…" : "GENEREAZĂ RUTA"}
           </button>
           <span className="text-sm text-muted">
-            Truck: <b className="text-white">{profile.name}</b> · {profile.heightM} m · {profile.weightT} t
+            Camion: <b className="text-white">{profile.name}</b> · {profile.heightM} m · {profile.weightT} t
           </span>
         </div>
         {busy && <p className="text-sm text-accent">{busy}</p>}
@@ -195,8 +195,9 @@ export function Planner() {
       {route && (
         <div ref={resultRef} className="space-y-5">
           <div className="rounded-2xl border border-warn/50 bg-warn/10 p-3 text-sm text-amber-100">
-            <b>Truck compatibility not verified.</b> The route follows the coordinator&apos;s checkpoints, but heights, weights,
-            ADR and truck bans are not checked yet. Google Maps and Waze do not use your truck dimensions either.
+            <b>Compatibilitatea pentru camion nu este verificată.</b> Ruta urmează punctele de control ale coordonatorului, dar
+            înălțimile, greutățile, ADR și restricțiile pentru camioane nu sunt încă verificate. Nici Google Maps, nici Waze nu
+            folosesc dimensiunile camionului tău.
           </div>
 
           {route.warnings.length > 0 && (
@@ -226,7 +227,7 @@ export function Planner() {
 
           {route.notes.length > 0 && (
             <section className="panel">
-              <h2 className="label mb-2">Other instructions in the message</h2>
+              <h2 className="label mb-2">Alte instrucțiuni din mesaj</h2>
               <ul className="list-disc space-y-1 pl-5 text-sm">
                 {route.notes.map((n, i) => (
                   <li key={i}>{n}</li>
@@ -235,7 +236,7 @@ export function Planner() {
             </section>
           )}
           <p className="text-center text-xs text-muted">
-            Extracted by {route.parser === "ai" ? "AI (checked against the message)" : "built-in rules"} · saved to Saved Routes
+            Extras cu {route.parser === "ai" ? "AI (verificat față de mesaj)" : "reguli integrate"} · salvat în Rute salvate
           </p>
         </div>
       )}
@@ -245,11 +246,11 @@ export function Planner() {
 
 function Legend() {
   const items = [
-    ["#22c55e", "Origin"],
-    ["#3b82f6", "Checkpoint"],
-    ["#a855f7", "Loading / unloading"],
-    ["#ef4444", "Destination"],
-    ["#f59e0b", "Check this"],
+    ["#22c55e", "Plecare"],
+    ["#3b82f6", "Punct de control"],
+    ["#a855f7", "Încărcare / descărcare"],
+    ["#ef4444", "Destinație"],
+    ["#f59e0b", "De verificat"],
   ];
   return (
     <div className="-mt-3 flex flex-wrap gap-3 text-xs text-muted">

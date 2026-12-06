@@ -19,16 +19,16 @@ export function NavPanel({ route, onWazeIndex }: { route: SavedRoute; onWazeInde
           className={`btn text-base ${tab === "google" ? "btn-primary" : "btn-ghost"}`}
           onClick={() => setTab("google")}
         >
-          OPEN IN GOOGLE MAPS
+          DESCHIDE ÎN GOOGLE MAPS
         </button>
         <button className={`btn text-base ${tab === "waze" ? "btn-primary" : "btn-ghost"}`} onClick={() => setTab("waze")}>
-          OPEN IN WAZE
+          DESCHIDE ÎN WAZE
         </button>
       </div>
       {missing > 0 && (
         <p className="rounded-xl bg-warn/10 p-3 text-sm text-amber-200">
-          {missing} place(s) are not located yet. Their names are sent as text, so the navigation app may pick a different
-          place. Fix them in the list below.
+          {missing} loc(uri) nu sunt găsite pe hartă. Numele lor sunt trimise ca text, așa că aplicația de navigație poate
+          alege alt loc. Corectează-le în lista de mai jos.
         </p>
       )}
       {tab === "google" ? (
@@ -46,12 +46,12 @@ function GoogleLegs({ route, max, fromCurrent }: { route: SavedRoute; max: numbe
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted">
-        Google Maps opens with every checkpoint as a stop, in the coordinator&apos;s order.
+        Google Maps se deschide cu fiecare punct de control ca oprire, în ordinea coordonatorului.
         {legs.length > 1 &&
-          ` A Google link holds at most ${max} stops, so the route is split into ${legs.length} connected legs: start the next leg when you reach the last stop of the current one.`}
+          ` Un link Google poate avea cel mult ${max} opriri, așa că ruta este împărțită în ${legs.length} etape legate: pornește etapa următoare când ajungi la ultima oprire a etapei curente.`}
       </p>
       {legs.map((l) => {
-        const from = l.fromIndex < 0 ? "Your position" : stops[l.fromIndex].name;
+        const from = l.fromIndex < 0 ? "Poziția ta" : stops[l.fromIndex].name;
         const to = stops[l.toIndex];
         const via = l.stopIndexes.filter((i) => i !== l.fromIndex && i !== l.toIndex);
         return (
@@ -64,21 +64,21 @@ function GoogleLegs({ route, max, fromCurrent }: { route: SavedRoute; max: numbe
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                {legs.length > 1 ? `Leg ${l.index + 1} of ${legs.length}` : "Full route"}
+                {legs.length > 1 ? `Etapa ${l.index + 1} din ${legs.length}` : "Ruta completă"}
               </span>
-              <span className="text-xs text-muted">{via.length} stops in between</span>
+              <span className="text-xs text-muted">{via.length} opriri pe drum</span>
             </div>
             <div className="mt-1 text-lg font-semibold">
               {from} → {to.company || to.name}
             </div>
-            <div className="mt-1 text-xs text-muted">via {via.map((i) => stops[i].name).join(" · ") || "direct"}</div>
+            <div className="mt-1 text-xs text-muted">prin {via.map((i) => stops[i].name).join(" · ") || "direct"}</div>
           </a>
         );
       })}
       <p className="text-xs text-muted">
-        Between checkpoints Google chooses its own roads (car routing). The roads check below shows where that may differ
-        from the coordinator&apos;s roads. On a phone, these links open in the Google Maps app; if they open in a browser
-        instead, set Settings → Google stops per link to 3.
+        Între punctele de control Google alege singur drumurile (rutare pentru mașini). Verificarea drumurilor de mai jos arată
+        unde pot fi diferențe față de drumurile coordonatorului. Pe telefon, linkurile se deschid în aplicația Google Maps; dacă
+        se deschid în browser, setează Setări → Opriri Google pe link la 3.
       </p>
     </div>
   );
@@ -119,31 +119,31 @@ function WazeSteps({ route, onIndex, radiusKm }: { route: SavedRoute; onIndex: (
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted">
-        Waze takes one destination per link, so TruckRoute sends you checkpoint by checkpoint, in order. When you reach
-        a checkpoint, come back here and open the next one (or turn on auto-next).
+        Waze acceptă o singură destinație pe link, așa că TruckRoute te trimite punct cu punct, în ordine. Când ajungi la un
+        punct de control, revino aici și deschide-l pe următorul (sau pornește trecerea automată).
       </p>
       {!done && target && (
         <div className="rounded-xl border border-accent/60 bg-panel2 p-4">
           <div className="text-xs font-semibold uppercase tracking-wider text-accent">
-            Next checkpoint {idx - first + 1} of {stops.length - first}
+            Următorul punct {idx - first + 1} din {stops.length - first}
           </div>
           <div className="mt-1 text-xl font-bold">{target.company || target.name}</div>
-          {target.roads.length > 0 && <div className="text-sm text-muted">Coordinator road: {target.roads.join(", ")}</div>}
-          {distKm != null && <div className="text-sm text-muted">{distKm.toFixed(1)} km away (straight line)</div>}
+          {target.roads.length > 0 && <div className="text-sm text-muted">Drumul coordonatorului: {target.roads.join(", ")}</div>}
+          {distKm != null && <div className="text-sm text-muted">la {distKm.toFixed(1)} km (în linie dreaptă)</div>}
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <a className="btn btn-primary text-lg" href={wazeUrl(target)} target="_blank" rel="noopener noreferrer">
-              NAVIGATE WITH WAZE
+              NAVIGHEAZĂ CU WAZE
             </a>
             <button className="btn btn-ghost" onClick={() => onIndex(idx < stops.length - 1 ? idx + 1 : stops.length)}>
-              {idx < stops.length - 1 ? "✓ Reached, next checkpoint" : "✓ Arrived at destination"}
+              {idx < stops.length - 1 ? "✓ Am ajuns, punctul următor" : "✓ Am ajuns la destinație"}
             </button>
           </div>
         </div>
       )}
-      {done && <p className="rounded-xl bg-accent/15 p-3 text-accent">Destination reached. Drive safe.</p>}
+      {done && <p className="rounded-xl bg-accent/15 p-3 text-accent">Ai ajuns la destinație. Drum bun!</p>}
       <label className="flex items-center gap-3 text-sm">
         <input type="checkbox" className="h-5 w-5 accent-[#22e07a]" checked={follow} onChange={(e) => setFollow(e.target.checked)} />
-        Auto-next: when this page is open and you are within {radiusKm} km of the checkpoint, move to the next one
+        Trecere automată: cât timp pagina e deschisă și ești la mai puțin de {radiusKm} km de punct, trece la următorul
       </label>
       <ol className="space-y-1">
         {stops.map((s, i) => (

@@ -4,11 +4,11 @@ import type { RouteSummary, Stop } from "@/lib/types";
 import { uid } from "@/lib/text";
 
 const STATUS: Record<Stop["geoStatus"], [string, string]> = {
-  given: ["GPS from message", "text-accent"],
-  found: ["Located", "text-muted"],
-  ambiguous: ["Check: several places with this name", "text-warn"],
-  manual: ["Set by you", "text-cp"],
-  missing: ["Not located", "text-bad"],
+  given: ["GPS din mesaj", "text-accent"],
+  found: ["Găsit", "text-muted"],
+  ambiguous: ["Verifică: sunt mai multe locuri cu acest nume", "text-warn"],
+  manual: ["Setat de tine", "text-cp"],
+  missing: ["Negăsit", "text-bad"],
 };
 
 export function StopEditor({
@@ -38,7 +38,7 @@ export function StopEditor({
   };
   const remove = (i: number) => onChange(fixKinds(stops.filter((_, k) => k !== i)));
   const insertAfter = (i: number) => {
-    const s: Stop = { id: uid(), kind: "checkpoint", raw: "", name: "New checkpoint", roads: [], geoStatus: "missing" };
+    const s: Stop = { id: uid(), kind: "checkpoint", raw: "", name: "Punct nou", roads: [], geoStatus: "missing" };
     const n = [...stops];
     n.splice(i + 1, 0, s);
     onChange(fixKinds(n));
@@ -48,9 +48,9 @@ export function StopEditor({
   return (
     <section className="panel space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="label">Route sequence ({stops.length} stops)</h2>
+        <h2 className="label">Ordinea rutei ({stops.length} opriri)</h2>
         <button className="btn btn-ghost min-h-10 text-sm" disabled={!canReset} onClick={onReset}>
-          RESET TO COORDINATOR ROUTE
+          REVINO LA RUTA COORDONATORULUI
         </button>
       </div>
       <ol className="space-y-2">
@@ -65,28 +65,28 @@ export function StopEditor({
                   className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold"
                   style={{ background: i === 0 && s.kind === "origin" ? "#22c55e" : i === stops.length - 1 ? "#ef4444" : "#3b82f6" }}
                   onClick={() => onSelect(selected === i ? null : i)}
-                  title="Show on map"
+                  title="Arată pe hartă"
                 >
                   {i === 0 && s.kind === "origin" ? "S" : i === stops.length - 1 ? "D" : i}
                 </button>
                 <button className="min-w-0 flex-1 text-left" onClick={() => setOpen(isOpen ? null : s.id)}>
                   <div className="truncate font-semibold">
                     {s.company || s.name}
-                    {s.roads.length > 0 && <span className="ml-2 text-xs font-normal text-muted">via {s.roads.join(", ")}</span>}
+                    {s.roads.length > 0 && <span className="ml-2 text-xs font-normal text-muted">prin {s.roads.join(", ")}</span>}
                   </div>
                   <div className="truncate text-xs">
                     <span className={STATUS[s.geoStatus][1]}>{STATUS[s.geoStatus][0]}</span>
                     {s.address && <span className="text-muted"> · {s.address}</span>}
                     {!s.address && s.geoLabel && <span className="text-muted"> · {s.geoLabel}</span>}
                     {leg && <span className="text-muted"> · {Math.round(leg.distanceKm)} km</span>}
-                    {checks.some((c) => c.status === "not-found") && <span className="text-warn"> · road not confirmed</span>}
+                    {checks.some((c) => c.status === "not-found") && <span className="text-warn"> · drum neconfirmat</span>}
                   </div>
                 </button>
                 <div className="flex shrink-0 flex-col">
-                  <button className="px-2 text-muted hover:text-white" aria-label="Move up" onClick={() => move(i, -1)}>
+                  <button className="px-2 text-muted hover:text-white" aria-label="Mută în sus" onClick={() => move(i, -1)}>
                     ▲
                   </button>
-                  <button className="px-2 text-muted hover:text-white" aria-label="Move down" onClick={() => move(i, 1)}>
+                  <button className="px-2 text-muted hover:text-white" aria-label="Mută în jos" onClick={() => move(i, 1)}>
                     ▼
                   </button>
                 </div>
@@ -109,7 +109,7 @@ export function StopEditor({
         })}
       </ol>
       <button className="btn btn-ghost w-full" onClick={() => insertAfter(stops.length - 2)}>
-        + Add checkpoint before destination
+        + Adaugă punct înainte de destinație
       </button>
     </section>
   );
@@ -141,8 +141,8 @@ function StopForm({
     const origCoords = stop.coords ? `${stop.coords.lat}, ${stop.coords.lng}` : "";
     if (coords.trim() !== origCoords) {
       const m = coords.match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
-      if (!m) return setErr("Coordinates must look like 49.152969, 9.135130");
-      return onSave({ ...base, coords: { lat: +m[1], lng: +m[2] }, geoStatus: "manual", geoLabel: "Coordinates set by you" }, false);
+      if (!m) return setErr("Coordonatele trebuie să arate așa: 49.152969, 9.135130");
+      return onSave({ ...base, coords: { lat: +m[1], lng: +m[2] }, geoStatus: "manual", geoLabel: "Coordonate setate de tine" }, false);
     }
     if (name.trim() && name.trim() !== stop.raw) {
       return onSave(
@@ -157,7 +157,7 @@ function StopForm({
     <div className="space-y-3 border-t border-line p-3">
       {stop.candidates && stop.candidates.length > 1 && stop.geoStatus !== "given" && (
         <div>
-          <div className="label mb-1">Which {stop.raw}?</div>
+          <div className="label mb-1">Care {stop.raw}?</div>
           <div className="space-y-1">
             {stop.candidates.map((c, k) => (
               <button
@@ -175,33 +175,33 @@ function StopForm({
           </div>
         </div>
       )}
-      {stop.address && <p className="text-sm text-muted">Address from message: {stop.address}</p>}
+      {stop.address && <p className="text-sm text-muted">Adresa din mesaj: {stop.address}</p>}
       <label className="block space-y-1">
-        <span className="label">Place name</span>
-        <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="City, address or company" />
+        <span className="label">Numele locului</span>
+        <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Oraș, adresă sau firmă" />
       </label>
       <label className="block space-y-1">
-        <span className="label">Coordinates (lat, lng)</span>
+        <span className="label">Coordonate (lat, lng)</span>
         <input className="input font-mono" value={coords} onChange={(e) => setCoords(e.target.value)} placeholder="49.152969, 9.135130" />
       </label>
       <label className="block space-y-1">
-        <span className="label">Road(s) to reach it</span>
+        <span className="label">Drum(uri) până aici</span>
         <input className="input" value={roads} onChange={(e) => setRoads(e.target.value)} placeholder="A63" />
       </label>
       <label className="block space-y-1">
-        <span className="label">Note</span>
+        <span className="label">Notă</span>
         <input className="input" value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
       {err && <p className="text-sm text-red-300">{err}</p>}
       <div className="grid grid-cols-3 gap-2">
         <button className="btn btn-primary" onClick={submit}>
-          Save
+          Salvează
         </button>
         <button className="btn btn-ghost text-sm" onClick={onInsertAfter}>
-          + After
+          + După
         </button>
         <button className="btn btn-ghost text-sm text-red-300" onClick={onRemove}>
-          Remove
+          Șterge
         </button>
       </div>
     </div>

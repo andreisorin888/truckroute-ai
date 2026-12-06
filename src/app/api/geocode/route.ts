@@ -6,6 +6,6 @@ export async function POST(req: Request) {
   try {
     return Response.json(await geocode(query, near));
   } catch (e) {
-    return Response.json({ error: `Geocoding failed: ${(e as Error).message}` }, { status: 502 });
+    return Response.json({ error: `Căutarea locului a eșuat: ${(e as Error).message}` }, { status: 502 });
   }
 }

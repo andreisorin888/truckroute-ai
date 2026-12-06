@@ -47,7 +47,7 @@ const nominatim: GeocodeProvider = {
     const wait = lastNominatim + 1100 - Date.now();
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     lastNominatim = Date.now();
-    const p = new URLSearchParams({ q, format: "jsonv2", limit: "6", addressdetails: "1", "accept-language": "en" });
+    const p = new URLSearchParams({ q, format: "jsonv2", limit: "6", addressdetails: "1", "accept-language": "ro" });
     const r = await fetch(`https://nominatim.openstreetmap.org/search?${p}`, { headers: { "User-Agent": UA } });
     if (!r.ok) throw new Error(`Nominatim ${r.status}`);
     const j = (await r.json()) as {
@@ -69,7 +69,7 @@ const nominatim: GeocodeProvider = {
 const google: GeocodeProvider = {
   name: "Google Geocoding",
   async search(q) {
-    const p = new URLSearchParams({ address: q, key: process.env.GOOGLE_MAPS_API_KEY!, language: "en" });
+    const p = new URLSearchParams({ address: q, key: process.env.GOOGLE_MAPS_API_KEY!, language: "ro" });
     const r = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?${p}`);
     const j = (await r.json()) as {
       status: string;

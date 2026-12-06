@@ -4,16 +4,16 @@ import type { TruckProfile } from "@/lib/types";
 import { useProfiles } from "@/lib/storage";
 
 const FIELDS: { key: keyof TruckProfile; label: string; type: "text" | "number"; step?: string }[] = [
-  { key: "name", label: "Profile name", type: "text" },
-  { key: "vehicleType", label: "Vehicle type", type: "text" },
-  { key: "lengthM", label: "Length (m)", type: "number", step: "0.01" },
-  { key: "heightM", label: "Height (m)", type: "number", step: "0.01" },
-  { key: "widthM", label: "Width (m)", type: "number", step: "0.01" },
-  { key: "weightT", label: "Max gross weight (t)", type: "number", step: "0.1" },
-  { key: "axles", label: "Axles", type: "number", step: "1" },
-  { key: "trailer", label: "Trailer configuration", type: "text" },
-  { key: "adr", label: "ADR class (No if none)", type: "text" },
-  { key: "euroClass", label: "Euro emission class", type: "text" },
+  { key: "name", label: "Numele profilului", type: "text" },
+  { key: "vehicleType", label: "Tip vehicul", type: "text" },
+  { key: "lengthM", label: "Lungime (m)", type: "number", step: "0.01" },
+  { key: "heightM", label: "Înălțime (m)", type: "number", step: "0.01" },
+  { key: "widthM", label: "Lățime (m)", type: "number", step: "0.01" },
+  { key: "weightT", label: "Masă totală maximă (t)", type: "number", step: "0.1" },
+  { key: "axles", label: "Axe", type: "number", step: "1" },
+  { key: "trailer", label: "Configurație remorcă", type: "text" },
+  { key: "adr", label: "Clasă ADR (Nu dacă nu e cazul)", type: "text" },
+  { key: "euroClass", label: "Normă de poluare Euro", type: "text" },
 ];
 
 export default function TruckPage() {
@@ -21,7 +21,7 @@ export default function TruckPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold">Truck profile</h1>
+      <h1 className="text-xl font-bold">Profil camion</h1>
       <div className="flex flex-wrap gap-2">
         {profiles.map((p) => (
           <button
@@ -40,13 +40,13 @@ export default function TruckPage() {
             setActive(p.id);
           }}
         >
-          + New truck
+          + Camion nou
         </button>
       </div>
       <ProfileForm key={active.id} profile={active} onSave={save} onRemove={profiles.length > 1 ? () => remove(active.id) : undefined} />
       <p className="text-xs text-muted">
-        The selected profile is stored with each route. Checking the route against these dimensions needs a truck routing
-        provider (HERE or TomTom), which is the next step.
+        Profilul ales se salvează cu fiecare rută. Verificarea rutei după aceste dimensiuni necesită un serviciu de rutare
+        pentru camioane (HERE sau TomTom), care este pasul următor.
       </p>
     </div>
   );
@@ -79,11 +79,11 @@ function ProfileForm({ profile, onSave, onRemove }: { profile: TruckProfile; onS
         ))}
         <div className="flex gap-2 sm:col-span-2">
           <button className="btn btn-primary flex-1" type="submit">
-            {saved ? "Saved ✓" : "Save profile"}
+            {saved ? "Salvat ✓" : "Salvează profilul"}
           </button>
           {onRemove && (
             <button type="button" className="btn btn-ghost text-red-300" onClick={onRemove}>
-              Delete
+              Șterge
             </button>
           )}
         </div>

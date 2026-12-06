@@ -9,6 +9,6 @@ export async function POST(req: Request) {
   try {
     return Response.json(await routingProvider().route(points, roadsPerLeg ?? []));
   } catch (e) {
-    return Response.json({ error: `Routing failed: ${(e as Error).message}` }, { status: 502 });
+    return Response.json({ error: `Calculul rutei a eșuat: ${(e as Error).message}` }, { status: 502 });
   }
 }

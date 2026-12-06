@@ -10,13 +10,13 @@ export async function POST(req: Request) {
     if (ai && ai.stops.length) {
       // Cross-check: if the AI lost checkpoints the rule parser found, prefer the rules result.
       if (ai.stops.length < rules.stops.length) {
-        rules.warnings.push("AI extraction missed some places; using the rule-based extraction.");
+        rules.warnings.push("Extragerea cu AI a omis unele locuri; folosesc extragerea cu reguli.");
         return Response.json(rules);
       }
       return Response.json(ai);
     }
   } catch (e) {
-    rules.warnings.push(`AI extraction unavailable (${(e as Error).message}); using rule-based extraction.`);
+    rules.warnings.push(`Extragerea cu AI nu e disponibilă (${(e as Error).message}); folosesc extragerea cu reguli.`);
   }
   return Response.json(rules);
 }

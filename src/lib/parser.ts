@@ -207,7 +207,7 @@ export function parseMessage(message: string): ParsedMessage {
       routeStops.push(s);
     }
   }
-  if (pendingRoads.length) warnings.push(`Road(s) ${pendingRoads.join(", ")} at the end of the route have no place after them.`);
+  if (pendingRoads.length) warnings.push(`Drumul/drumurile ${pendingRoads.join(", ")} de la finalul rutei nu au niciun loc după ele.`);
 
   // Origin: explicit, else the first place of the route list.
   let origin: Stop | undefined;
@@ -239,7 +239,7 @@ export function parseMessage(message: string): ParsedMessage {
     if (b.coords) {
       s.coords = { lat: b.coords.lat, lng: b.coords.lng };
       s.geoStatus = "given";
-      s.geoLabel = `Coordinates from message (${b.coords.text.trim()})`;
+      s.geoLabel = `Coordonate din mesaj (${b.coords.text.trim()})`;
     }
     (b.kind === "loading" ? loadStops : unloadStops).push(s);
   }
@@ -249,14 +249,14 @@ export function parseMessage(message: string): ParsedMessage {
     const c = looseCoords[looseCoords.length - 1];
     unloadStops.push(
       makeStop("destination", `${c.lat}, ${c.lng}`, {
-        name: "Destination (GPS)",
+        name: "Destinație (GPS)",
         coords: { lat: c.lat, lng: c.lng },
         geoStatus: "given",
-        geoLabel: "Coordinates from message",
+        geoLabel: "Coordonate din mesaj",
       }),
     );
   } else if (looseCoords.length) {
-    warnings.push(`Found ${looseCoords.length} coordinate pair(s) not linked to a stop: ${looseCoords.map((c) => c.text.trim()).join("; ")}`);
+    warnings.push(`Am găsit ${looseCoords.length} pereche/perechi de coordonate fără oprire asociată: ${looseCoords.map((c) => c.text.trim()).join("; ")}`);
   }
 
   const stops: Stop[] = [];
@@ -267,11 +267,11 @@ export function parseMessage(message: string): ParsedMessage {
     const last = stops[stops.length - 1];
     if (last.kind !== "origin") last.kind = "destination";
   }
-  if (!origin && stops.length) warnings.push("No starting point found: navigation will start from your current position.");
-  if (!stops.some((s) => s.kind === "destination")) warnings.push("No destination found. Add it manually.");
-  if (unloadStops.length > 1) warnings.push("Several unloading places found: they are kept in the order written. Check the order.");
+  if (!origin && stops.length) warnings.push("Nu am găsit punctul de plecare: navigația va porni de la poziția ta.");
+  if (!stops.some((s) => s.kind === "destination")) warnings.push("Nu am găsit destinația. Adaug-o manual.");
+  if (unloadStops.length > 1) warnings.push("Am găsit mai multe locuri de descărcare: sunt păstrate în ordinea din mesaj. Verifică ordinea.");
   if (loadStops.length && routeStops.length)
-    warnings.push("Loading place placed before the route checkpoints (guess). Check the order.");
+    warnings.push("Locul de încărcare a fost pus înaintea punctelor de control (presupunere). Verifică ordinea.");
 
   const roads = dedupe(stops.flatMap((s) => s.roads));
   return { stops, roads, notes, warnings, parser: "rules" };
